@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  web:
+    image: ${DOCKER_REGISTRY}/ucon-energy:latest
+    container_name: ucon-energy-web
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./ssl:/etc/nginx/ssl:ro
+      - ./logs:/var/log/nginx
+    environment:
+      - TZ=Asia/Seoul
+    networks:
+      - ucon-network
+
+networks:
+  ucon-network:
+    driver: bridge

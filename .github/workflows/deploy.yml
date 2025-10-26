@@ -1,0 +1,68 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [ main ]
+  # 수동 트리거 옵션
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout 코드
+        uses: actions/checkout@v3
+      
+      - name: Node.js 설정
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: 의존성 설치
+        run: npm ci
+        
+      - name: 앱 빌드
+        run: npm run build
+        env:
+          CI: false  # 경고를 에러로 처리하지 않음
+          
+      - name: Docker 빌드 및 푸시
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            ${{ secrets.DOCKER_REGISTRY }}/ucon-energy:latest
+            ${{ secrets.DOCKER_REGISTRY }}/ucon-energy:${{ github.sha }}
+          secrets: |
+            "github_token=${{ secrets.GITHUB_TOKEN }}"
+        env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+      
+      - name: SSH 접속 및 배포
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            cd /opt/ucon-energy
+            docker-compose pull
+            docker-compose down
+            docker-compose up -d
+            docker system prune -af
+            
+      - name: 배포 알림
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_CHANNEL: '#deployments'
+          SLACK_COLOR: ${{ job.status }}
+          SLACK_TITLE: 'UCON ENERGY 웹사이트 배포'
+          SLACK_MESSAGE: '배포가 완료되었습니다! 🚀'
+          SLACK_FOOTER: 'GitHub Actions'

@@ -1,0 +1,109 @@
+/* 언어 전환 버튼 스타일 */
+.language-toggle {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-light, #ffffff);
+  transition: all 0.3s ease;
+  padding: 8px 12px;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.language-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.language-toggle:focus {
+  outline: 2px solid var(--primary-color, #0066cc);
+  outline-offset: 2px;
+}
+
+.lang-option {
+  transition: all 0.3s ease;
+  padding: 2px 4px;
+  border-radius: 3px;
+  position: relative;
+}
+
+.lang-option.active {
+  color: var(--primary-color, #0066cc);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 102, 204, 0.3);
+}
+
+.lang-option:not(.active) {
+  opacity: 0.7;
+}
+
+.lang-divider {
+  margin: 0 6px;
+  opacity: 0.5;
+  font-weight: 300;
+}
+
+/* 헤더가 스크롤되었을 때 */
+.header.scrolled .language-toggle {
+  color: var(--text-dark, #333333);
+}
+
+.header.scrolled .language-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.header.scrolled .lang-option.active {
+  color: var(--primary-color, #0066cc);
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  .language-toggle {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+  
+  .lang-divider {
+    margin: 0 4px;
+  }
+}
+
+/* 애니메이션 효과 */
+@keyframes languageSwitch {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.language-toggle:active {
+  animation: languageSwitch 0.2s ease;
+}
+
+/* 접근성을 위한 고대비 모드 지원 */
+@media (prefers-contrast: high) {
+  .language-toggle {
+    border: 1px solid currentColor;
+  }
+  
+  .lang-option.active {
+    background-color: var(--primary-color, #0066cc);
+    color: white;
+  }
+}
+
+/* 다크 모드 지원 */
+@media (prefers-color-scheme: dark) {
+  .language-toggle {
+    color: #ffffff;
+  }
+  
+  .language-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+}

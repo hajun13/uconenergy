@@ -1,0 +1,72 @@
+/* 언어 변경 버튼 스타일 */
+.language-toggle {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  margin-left: 20px;
+}
+
+.language-toggle:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.language-option {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  min-width: 24px;
+  text-align: center;
+}
+
+.language-option.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.language-option:not(.active):hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.language-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  .language-toggle {
+    margin-left: 0;
+  }
+  
+  .language-option {
+    padding: 5px 10px;
+    font-size: 11px;
+    min-width: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .language-toggle {
+    margin-left: 0;
+  }
+  
+  .language-option {
+    padding: 4px 8px;
+    font-size: 10px;
+    min-width: 18px;
+  }
+}

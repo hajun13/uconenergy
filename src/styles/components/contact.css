@@ -1,0 +1,224 @@
+.contact {
+  padding: var(--spacing-xl) 0;
+  /* 헤더와의 간격 조정 */
+  padding-top: var(--header-height);
+  position: relative;
+}
+
+.contact-page {
+  background-color: #fff;
+}
+
+.contact .section-title {
+  position: relative;
+}
+
+.contact .section-title h2 {
+  position: relative;
+  display: inline-block;
+  margin-bottom: var(--spacing-md);
+}
+
+.contact .section-title h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background-color: var(--secondary);
+}
+
+.contact .section-title p {
+  max-width: 800px;
+  margin: 1.5rem auto 0;
+  color: var(--gray-text);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+  align-items: stretch; /* 모든 카드를 동일한 높이로 맞춤 */
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--spacing-lg);
+  background-color: #fff;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  min-height: 280px;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.contact-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-icon {
+  width: 70px;
+  height: 70px;
+  background-color: var(--primary);
+  color: var(--light-text);
+  border-radius: var(--border-radius-circle);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.contact-item h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-sm);
+  color: var(--primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.contact-item p {
+  margin-bottom: var(--spacing-xs);
+  color: var(--gray-text);
+  line-height: 1.6;
+}
+
+.contact-item p i {
+  color: var(--primary);
+  width: 20px;
+  margin-right: 5px;
+}
+
+.contact-social {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.contact-social a {
+  width: 36px;
+  height: 36px;
+  background-color: var(--primary);
+  color: var(--light-text);
+  border-radius: var(--border-radius-circle);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  transition: all var(--transition-normal);
+}
+
+.contact-social a:hover {
+  background-color: var(--secondary);
+  transform: translateY(-3px);
+}
+
+.contact-email {
+  margin-bottom: var(--spacing-sm);
+  word-break: break-all; /* 문자열이 길어도 줄바꿈 처리 */
+  font-weight: var(--font-weight-medium);
+}
+
+/* 메시지 컨테이너 */
+.contact-message-container {
+  max-width: 800px;
+  margin: var(--spacing-xl) auto 0;
+}
+
+/* 메시지 박스 */
+.contact-message {
+  background-color: rgba(10, 38, 71, 0.02);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  border-left: 3px solid var(--secondary);
+}
+
+.message-icon {
+  font-size: 2rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.contact-message p {
+  margin: 0;
+  color: var(--gray-text);
+  line-height: 1.6;
+  font-size: var(--font-size-md);
+}
+
+/* 반응형 스타일 */
+@media (max-width: 992px) {
+  .contact-info {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: var(--spacing-sm) 0;
+    padding-top: calc(var(--header-height-mobile) + var(--spacing-xs));
+  }
+  
+  .contact .section-title h2::after {
+    width: 100%;
+    height: 2px;
+    bottom: -5px;
+  }
+  
+  .contact-info {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+  }
+  
+  .contact-item {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--spacing-sm);
+    min-height: auto;
+  }
+  
+  .contact-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .contact .section-title p br {
+    display: none;
+  }
+  
+  .contact-message {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--spacing-sm);
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: var(--spacing-sm);
+  }
+  
+  .message-icon {
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  .contact-message-container {
+    margin-top: var(--spacing-sm);
+    width: 100%;
+  }
+}

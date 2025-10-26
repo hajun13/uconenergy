@@ -1,0 +1,558 @@
+/* 서비스 상세 페이지 스타일 */
+.service-detail-page {
+  min-height: 100vh;
+  background-color: var(--light-bg);
+}
+
+/* 상세 페이지 헤더 섹션 */
+.service-detail-header {
+  background-color: var(--primary);
+  color: white;
+  padding: calc(var(--header-height) + 2rem) 0 2rem;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 헤더 삼각형 제거 */
+/* .service-detail-header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background-color: var(--light-bg);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+} */
+
+.service-detail-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: var(--font-weight-bold);
+  color: white;
+  display: inline-block;
+  width: 100%;
+}
+
+.service-detail-header .service-subtitle {
+  /* 부제목 표시 */
+  display: block;
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 800px;
+  margin: 0.5rem auto 0;
+  text-align: center;
+  font-weight: var(--font-weight-medium);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 상세 페이지 콘텐츠 */
+.service-detail-content {
+  padding: 3rem 0 5rem;
+}
+
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+/* 이미지 섹션 */
+.service-detail-image {
+  position: relative;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background-color: #f5f5f5; /* 이미지 로딩 전 배경색 */
+  aspect-ratio: 4/3; /* 800x600px 비율 (4:3) */
+}
+
+.service-detail-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.5s ease;
+  object-fit: cover;
+}
+
+.service-detail-image:hover img {
+  transform: scale(1.03);
+}
+
+.service-detail-image .service-icon {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* 정보 섹션 */
+.service-detail-info {
+  background-color: white;
+  border-radius: var(--border-radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.service-detail-info h2 {
+  color: var(--primary);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  font-weight: var(--font-weight-semibold);
+  position: relative;
+  padding-left: 1rem;
+}
+
+.service-detail-info h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 4px;
+  background-color: var(--secondary);
+  border-radius: 2px;
+}
+
+.service-detail-info p {
+  color: var(--gray-text);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.service-detail-info .description {
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--dark-text);
+}
+
+.service-detail-info .detailed-description {
+  text-align: justify;
+}
+
+.service-divider {
+  height: 1px;
+  background-color: rgba(0,0,0,0.1);
+  margin: 2rem 0;
+}
+
+/* 특징 및 혜택 목록 */
+.service-features,
+.service-benefits {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.service-features li,
+.service-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.service-features i {
+  color: var(--primary);
+}
+
+.service-benefits i {
+  color: var(--secondary);
+}
+
+/* 네비게이션 버튼 */
+.service-navigation {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+.service-navigation .btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+/* Sub Services Section */
+.sub-services {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.sub-service-category {
+  background-color: #f8f9fa;
+  border-radius: var(--border-radius-md);
+  padding: 2rem;
+  border-left: 4px solid var(--primary);
+}
+
+.sub-service-category-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.sub-service-category-header h3 {
+  color: var(--primary);
+  font-size: 1.4rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.sub-service-description {
+  color: var(--gray-text);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.products-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* 제품 개수에 따른 그리드 레이아웃 */
+.products-grid[data-count="1"] {
+  grid-template-columns: 1fr;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.products-grid[data-count="2"] {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.products-grid[data-count="3"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.products-grid[data-count="4"], 
+.products-grid:not([data-count]) {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.product-card {
+  background-color: white;
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.product-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* 제품 이미지 스타일 추가 */
+.product-image {
+  width: 100%;
+  height: 200px;
+  background-color: #f8f9fa;
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.product-header {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding-bottom: 1rem;
+}
+
+.product-header h4 {
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.product-description {
+  color: var(--dark-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.product-features ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.product-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--gray-text);
+}
+
+.product-features i {
+  color: var(--secondary);
+  font-size: 0.8rem;
+}
+
+/* 반응형 처리 */
+@media (max-width: 992px) {
+  .products-grid[data-count="3"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .products-grid[data-count="3"] .product-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .products-grid[data-count="1"],
+  .products-grid[data-count="2"],
+  .products-grid[data-count="3"],
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .products-grid[data-count="3"] .product-card:last-child {
+    grid-column: auto;
+    max-width: none;
+  }
+  
+  .sub-service-category {
+    padding: 1.5rem;
+  }
+  
+  .product-card {
+    padding: 1rem;
+  }
+}
+
+/* 관련 사업분야 섹션 */
+.related-services {
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.related-services h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  color: var(--primary);
+  position: relative;
+}
+
+.related-services h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background-color: var(--secondary);
+}
+
+.related-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.related-service-card {
+  background-color: white;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+
+.related-service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.related-service-image {
+  position: relative;
+  overflow: hidden;
+  background-color: #f5f5f5; /* 이미지 로딩 전 배경색 */
+  aspect-ratio: 4/3; /* 800x600px 비율 (4:3) */
+}
+
+.related-service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.related-service-card:hover .related-service-image img {
+  transform: scale(1.05);
+}
+
+.related-service-image .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.3s ease;
+}
+
+.related-service-card:hover .related-service-image .overlay {
+  opacity: 1;
+}
+
+.overlay-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+.related-service-card:hover .overlay-link {
+  transform: scale(1);
+}
+
+.related-service-content {
+  padding: 1.2rem;
+}
+
+.related-service-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.related-service-content p {
+  font-size: 0.9rem;
+  color: var(--gray-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 로딩 스피너 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 1.2rem;
+  color: var(--gray-text);
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 반응형 스타일 */
+@media (max-width: 992px) {
+  .service-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .service-detail-image {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .service-features,
+  .service-benefits {
+    grid-template-columns: 1fr;
+  }
+  
+  .related-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .service-detail-header h1 {
+    font-size: 2rem;
+  }
+  
+  .service-detail-header .service-subtitle {
+    font-size: 1rem;
+  }
+  
+  .service-detail-content {
+    padding: 2rem 1rem 3rem;
+  }
+  
+  .service-detail-info {
+    padding: 1.5rem;
+  }
+  
+  .related-services-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .related-service-card {
+    max-width: 450px;
+    margin: 0 auto;
+  }
+}

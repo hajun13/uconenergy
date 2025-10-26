@@ -1,0 +1,616 @@
+.organization {
+  padding: var(--spacing-xl) 0;
+  /* 헤더와의 간격 조정 */
+  padding-top: var(--header-height);
+  position: relative;
+}
+
+/* 국방사업 카드는 4개가 한줄에 들어가도록 설정 */
+.org-level:nth-child(4) .org-items {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.organization-page {
+  background-color: #fff;
+}
+
+.organization .section-title {
+  position: relative;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.organization .section-title h2 {
+  position: relative;
+  display: inline-block;
+  margin-bottom: var(--spacing-md);
+}
+
+.organization .section-title h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background-color: var(--secondary);
+}
+
+.organization .section-title p {
+  max-width: 800px;
+  margin: 1.5rem auto 0;
+  color: var(--gray-text);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+}
+
+.org-chart {
+  margin-top: var(--spacing-xl);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.org-level {
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.org-department {
+  background-color: var(--primary);
+  color: var(--light-text);
+  padding: 1rem 1.5rem;
+  border-radius: var(--border-radius-md);
+  margin-bottom: 1rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+}
+
+.org-department i {
+  margin-right: 10px;
+  font-size: 1.2em;
+  color: var(--light-text);
+  opacity: 0.9;
+}
+
+.org-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.org-item {
+  background-color: #fff;
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.org-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.org-item h4 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.org-item h4 i {
+  margin-right: 10px;
+  color: var(--secondary);
+}
+
+.org-item p {
+  color: var(--gray-text);
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* 조직도 다이어그램 */
+.org-diagram {
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background-color: #fff;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  overflow-x: auto; /* 모바일에서 가로 스크롤 가능하도록 */
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.org-diagram-center {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.org-diagram-ceo {
+  background-color: var(--primary) !important;
+  color: var(--light-text) !important;
+  width: 150px !important;
+  position: relative;
+}
+
+.org-diagram-departments {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-md);
+  position: relative;
+  min-width: 600px; /* 최소 너비 설정하여 모바일에서 스크롤 가능하게 */
+}
+
+.org-diagram-item {
+  background-color: #fff;
+  border: 1px solid var(--primary);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-align: center;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.org-diagram-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-sm);
+}
+
+.org-diagram-item i {
+  font-size: 1.3rem;
+  color: var(--primary);
+}
+
+.org-diagram-ceo i {
+  color: #fff !important;
+}
+
+.org-diagram-item span {
+  font-weight: var(--font-weight-medium);
+  color: var(--dark-text);
+}
+
+.org-diagram-ceo span {
+  color: #fff !important;
+}
+
+/* 모바일용 조직도 스타일 */
+.mobile-org-diagram {
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-md);
+  background-color: #fff;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: none; /* 기본적으로 숨김 */
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.mobile-org-ceo {
+  background-color: var(--primary);
+  color: white;
+  padding: 15px 20px;
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: var(--font-weight-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%; /* 너비 100%로 설정하여 일관된 너비 유지 */
+  box-sizing: border-box; /* 패딩을 포함한 크기 계산 */
+}
+
+.mobile-org-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%; /* 너비 100%로 설정하여 일관된 너비 유지 */
+}
+
+.mobile-org-item {
+  background-color: #fff;
+  border: 1px solid rgba(10, 38, 71, 0.1);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mobile-org-item:hover {
+  transform: translateX(5px);
+  box-shadow: var(--shadow-md);
+  border-left-color: var(--secondary);
+}
+
+.mobile-org-item i {
+  font-size: 1.2rem;
+  color: var(--primary);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(10, 38, 71, 0.05);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+.mobile-org-item span {
+  font-weight: var(--font-weight-medium);
+  font-size: 1rem;
+}
+
+/* 화면 크기에 따른 표시 조정 */
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* 반응형 스타일 */
+@media (max-width: 992px) {
+  .org-diagram-departments {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+  }
+  
+  .org-diagram-item {
+    width: 180px;
+  }  
+}
+
+@media (max-width: 576px) {
+  .core-value-item {
+    padding: var(--spacing-sm);
+  }
+  
+  .value-number {
+    font-size: 3rem;
+  }
+  
+  .timeline-content {
+    padding: var(--spacing-sm);
+  }
+  
+  .timeline::after {
+    left: 20px;
+  }
+  
+  .timeline-marker {
+    left: 20px;
+  }
+  
+  .timeline-content {
+    width: calc(100% - 50px);
+  }
+  
+  .timeline-item:nth-child(odd) .timeline-content,
+  .timeline-item:nth-child(even) .timeline-content {
+    left: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .organization {
+    padding: var(--spacing-xs) 0;
+    padding-top: calc(var(--header-height-mobile) + var(--spacing-xs));
+  }
+  
+  .container {
+    width: 100%;
+    padding: 0 5px;
+  }
+  
+  .org-department,
+  .mobile-org-item,
+  .mobile-org-ceo,
+  .mobile-org-diagram {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+  
+  .organization .section-title h2 {
+    font-size: var(--font-size-lg);
+  }
+  
+  .organization .section-title p {
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+  }
+  
+  .org-chart {
+    margin-top: var(--spacing-xs);
+  }
+  
+  .org-level {
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  .org-department {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .org-department i {
+    margin-right: 8px;
+    font-size: 1em;
+  }
+  
+  .org-items {
+    gap: 0.5rem;
+  }
+  
+  .org-item {
+    padding: var(--spacing-xs);
+  }
+  
+  .org-item h4 {
+    font-size: 0.9rem;
+  }
+  
+  .org-item p {
+    font-size: var(--font-size-xs);
+    line-height: 1.4;
+  }
+  
+  /* 모바일에서 org-department와 너비 맞추기 */
+  .org-department,
+  .mobile-org-item,
+  .mobile-org-ceo,
+  .mobile-org-diagram {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+  
+  .mobile-org-icon {
+    width: 24px;
+    flex-shrink: 0;
+  }
+  
+  .mobile-org-icon i {
+    font-size: 1.1rem;
+    width: 24px;
+    height: 24px;
+  }
+  
+  .mobile-org-title {
+    font-size: 0.85rem;
+    margin-bottom: 2px;
+  }
+  
+  .mobile-org-diagram {
+    margin-top: var(--spacing-xs);
+    padding: var(--spacing-xs);
+  }
+  
+  .mobile-org-ceo {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+  }
+  
+  .mobile-org-item {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  
+  .mobile-org-sub-items {
+    font-size: 0.75rem;
+    margin-top: 3px;
+  }
+  
+  .mobile-org-sub-item {
+    margin-bottom: 1px;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 95%;
+    padding: 0;
+  }
+  
+  .org-department,
+  .mobile-org-item,
+  .mobile-org-ceo,
+  .mobile-org-diagram,
+  .org-item {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  .organization {
+    padding: var(--spacing-sm) 0;
+    padding-top: calc(var(--header-height-mobile) + var(--spacing-xs));
+  }
+  
+  /* 국방사업의 카드들은 모바일에서는 한 줄에 하나만 */
+  .org-level:nth-child(4) .org-items {
+    grid-template-columns: 1fr;
+  }
+  
+  .organization .section-title h2 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  .organization .section-title h2::after {
+    width: 100%;
+    height: 2px;
+    bottom: -5px;
+  }
+  
+  .organization .section-title p {
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+  }
+  
+  .org-chart {
+    margin-top: var(--spacing-sm);
+  }
+  
+  .org-level {
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .org-department {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .org-items {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .org-item {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--spacing-sm);
+  }
+  
+  .org-item h4 {
+    font-size: 1rem;
+  }
+  
+  .org-item p {
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+  }
+  
+  .organization .section-title p br {
+    display: none;
+  }
+  
+  /* 모바일용 조직도 스타일 조정 */
+  .org-diagram {
+    padding: var(--spacing-sm) var(--spacing-xs);
+    margin-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .org-diagram-item {
+    min-width: 100px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .org-diagram-departments {
+    padding-bottom: var(--spacing-xs);
+  }
+  
+  /* 모바일 전용 조직도 표시 */
+  .desktop-only {
+    display: none;
+  }
+  
+  .mobile-only {
+    display: block;
+  }
+  
+  /* 모바일 조직도 스타일 개선 */
+  .mobile-org-diagram {
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  
+  .mobile-org-ceo {
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .mobile-org-list {
+    gap: 8px;
+    width: 100%;
+  }
+  
+  .mobile-org-item {
+    padding: 12px;
+    gap: 10px;
+    margin-bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .mobile-org-content {
+    width: 100%;
+  }
+  
+  .mobile-org-title {
+    font-size: 0.95rem;
+    display: block;
+    margin-bottom: 3px;
+  }
+  
+  .mobile-org-sub-items {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: var(--gray-text);
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+.mobile-org-sub-item {
+  display: block;
+  margin-bottom: 2px;
+  padding-left: 4px;
+}
+  
+  .mobile-org-icon {
+    flex-shrink: 0;
+  }
+}

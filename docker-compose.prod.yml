@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  web:
+    image: ${DOCKER_REGISTRY:-ucon-energy}:${TAG:-latest}
+    container_name: ucon-energy-web-prod
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./ssl:/etc/nginx/ssl:ro
+      - ./logs:/var/log/nginx
+      - ./nginx-prod.conf:/etc/nginx/conf.d/default.conf:ro
+    environment:
+      - TZ=Asia/Seoul
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - ucon-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ucon-energy.rule=Host(`yourdomain.com`)"
+      - "traefik.http.routers.ucon-energy.tls=true"
+      - "traefik.http.routers.ucon-energy.tls.certresolver=letsencrypt"
+
+networks:
+  ucon-network:
+    driver: bridge
+    name: ucon-energy-network
+
+volumes:
+  ssl-certs:
+    driver: local

@@ -1,0 +1,45 @@
+# 의존성
+/node_modules
+/.pnp
+.pnp.js
+
+# 테스트
+/coverage
+
+# 빌드 결과물
+/build
+
+# 환경 변수
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 로그
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 에디터 설정
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS 파일
+.DS_Store
+Thumbs.db
+
+# SSL 인증서 관련
+/ssl
+*.pem
+*.key
+*.crt
+
+# 로그 파일
+/logs
+*.log
+
+# 배포 관련 민감한 정보
+deploy-secrets.json.DS_Store

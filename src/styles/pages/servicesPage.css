@@ -1,0 +1,52 @@
+/* 사업분야 페이지 전용 스타일 */
+.services-page {
+  background-color: var(--light-bg);
+  min-height: 100vh;
+}
+
+.services-page .container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* 사업분야 페이지의 그리드 배치 미세 조정 */
+.services-page .services-grid {
+  /* 전체적인 배치를 위한 설정 */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* 두 번째 줄의 카드 간격 조절 (4번째, 5번째 카드) */
+.services-page .services-grid .service-card:nth-child(4),
+.services-page .services-grid .service-card:nth-child(5) {
+  /* 각 카드 사이 간격 조정 */
+  margin-left: var(--spacing-md);
+  margin-right: var(--spacing-md);
+}
+
+/* 최적의 정렬을 위한 미세 조정 */
+@media (min-width: 993px) and (max-width: 1200px) {
+  .services-page .services-grid {
+    max-width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  .services-page .services-grid {
+    max-width: 100%;
+  }
+}
+
+/* 모바일에서 개별 카드 정렬 */
+@media (max-width: 768px) {
+  .services-page .services-grid .service-card {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
