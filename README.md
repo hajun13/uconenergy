@@ -312,19 +312,6 @@ npm run docker:compose:down
 
 ---
 
-## 📸 스크린샷
-
-### 데스크톱
-![Desktop Screenshot](./docs/screenshots/desktop-home.png)
-
-### 모바일
-![Mobile Screenshot](./docs/screenshots/mobile-home.png)
-
-### 다국어 지원
-![Language Toggle](./docs/screenshots/language-toggle.png)
-
----
-
 ## 💡 개발 과정
 
 ### 1단계: 기획 및 설계 (1주)
